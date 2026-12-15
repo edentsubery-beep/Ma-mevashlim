@@ -346,6 +346,9 @@ function renderCollection(filter=""){
       <div class="name">${esc(d.name)}</div>
       <div>${dishTags(d)}${d.inDraw?`<span class="tag green">בהגרלה</span>`:""}</div>
       ${d.notes?`<div class="small muted">${esc(d.notes)}</div>`:""}
+      ${d.adaptationNotes?`<div class="small">ההתאמות שלנו: ${esc(d.adaptationNotes)}</div>`:""}
+      ${d.scaleFactor && d.scaleFactor!==1?`<div class="small">מכינים פי ${esc(d.scaleFactor)}</div>`:""}
+      ${d.sourceUrl && !d.recipeText?`<div class="small"><a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">למתכון ←</a></div>`:""}
       ${d.sideOptions && d.sideOptions.length?`<div class="small muted">תוספות: ${esc(d.sideOptions.join(", "))}</div>`:""}
       ${d.recipeText?`<div class="small">לחצו למתכון המלא ←</div>`:""}
       ${d.sourceLabel?`<div class="small muted">מקור: ${esc(d.sourceLabel)}</div>`:""}
