@@ -1,0 +1,536 @@
+{
+  "updatedAt": "2026-12-15",
+  "settings": {
+    "drawCount": 3,
+    "dessertCount": 1,
+    "avoidLastWeek": true
+  },
+  "dishes": [
+    {
+      "id": "pasta-bolognese",
+      "name": "פסטה בולונז",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "pasta",
+      "protein": "",
+      "family": "pasta",
+      "tags": [
+        "פסטה"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "pasta-sweet-potato-cream",
+      "name": "פסטה שמנת בטטה",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "pasta",
+      "protein": "",
+      "family": "pasta",
+      "tags": [
+        "פסטה",
+        "בטטה"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "lentil-dal",
+      "name": "דאל עדשים",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": true,
+      "carb": "flexible",
+      "protein": "lentil",
+      "family": "soup",
+      "tags": [
+        "מרק",
+        "עדשים"
+      ],
+      "notes": "מוגש עם קוסקוס, קינואה או אורז",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "curry",
+      "name": "קארי",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "rice_noodles",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "תבשיל"
+      ],
+      "notes": "מוגש עם קוסקוס, קינואה, אורז או אטריות",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "malai-kofta",
+      "name": "מלאי כופתה",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "flexible",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "תבשיל"
+      ],
+      "notes": "מוגש עם קוסקוס, קינואה או אורז",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "tofu-malai",
+      "name": "טופו ברוטב מלאי",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "flexible",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "טופו",
+        "תבשיל"
+      ],
+      "notes": "מוגש עם קוסקוס, קינואה או אורז",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "tofu-meatballs-tomato",
+      "name": "קציצות טופו ברוטב עגבניות",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "טופו"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "tofu-schnitzel",
+      "name": "שניצל טופו",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "טופו"
+      ],
+      "notes": "",
+      "sideOptions": [
+        "ירקות אפויים בתנור",
+        "צ׳יפס",
+        "פירה"
+      ],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "tofu-scramble",
+      "name": "מקושקשת טופו",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "טופו"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "shakshuka-polenta-tofu",
+      "name": "שקשוקה עם כדורי פולנטה טופו",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "טופו",
+        "שקשוקה"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "tofu-stirfry-peanut",
+      "name": "טופו מוקפץ ברוטב סויה, צ׳ילי וחמאת בוטנים",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "טופו",
+        "מוקפץ"
+      ],
+      "notes": "",
+      "sideOptions": [
+        "ירקות אפויים בתנור",
+        "פירה"
+      ],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "orange-soup",
+      "name": "מרק כתום",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": true,
+      "carb": "none",
+      "protein": "",
+      "family": "soup",
+      "tags": [
+        "מרק"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "vegetable-lentil-soup",
+      "name": "מרק ירקות ועדשים",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": true,
+      "carb": "none",
+      "protein": "lentil",
+      "family": "soup",
+      "tags": [
+        "מרק",
+        "עדשים"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "bean-soup",
+      "name": "מרק שעועית",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": true,
+      "carb": "none",
+      "protein": "",
+      "family": "soup",
+      "tags": [
+        "מרק",
+        "שעועית"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "chili",
+      "name": "צ׳ילי",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": true,
+      "carb": "none",
+      "protein": "",
+      "family": "soup",
+      "tags": [
+        "מרק",
+        "תבשיל"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "chamin",
+      "name": "חמין",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "chamin",
+      "tags": [
+        "סיר שבת"
+      ],
+      "notes": "סיר שבת",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "zucchini-patties",
+      "name": "קציצות קישואים טבעוניות",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "salad_or_rice",
+      "protein": "tofu",
+      "family": "",
+      "tags": [
+        "קישואים",
+        "טופו"
+      ],
+      "notes": "הגרסה של עדן: טופו במקום גבינה/יוגורט. אוכלים עם סלט וטחינה או עם אורז",
+      "sideOptions": [],
+      "sourceLabel": "TivonEat",
+      "sourceUrl": "https://tivoneat.co.il/zucchini-bites/",
+      "recipeText": "# קציצות קישואים טבעוניות (TivonEat)\n\nמקור: https://tivoneat.co.il/zucchini-bites/\nהכנה: 20 דקות | בישול: 25 דקות | סה\"כ: 45 דקות | כמות: 20–25 קציצות\n\n## הגרסה של עדן\n\nטופו במקום הגבינה או היוגורט. (במקור יש גם 150 גרם טופו קשה מגורד — אופציונלי — וגם 125 גרם יוגורט טבעוני / גבינה לבנה טבעונית; עדן מחליפה את היוגורט/הגבינה בטופו.)\n\n## מצרכים (לפי המקור)\n\n* 4 קישואים לבנים מגורדים\n* 1 תפוח אדמה גדול מגורד\n* 1 בצל מגורד\n* 150 גרם טופו קשה מגורד (לא חובה)\n* חופן פטרוזיליה / כוסברה קצוצה\n* 125 גרם יוגורט טבעוני / גבינה לבנה טבעונית — עדן מחליפה בטופו\n* 3 כפות טחינה גולמית\n* 1 כוס קמח עדשים / קמח לבחירה (ועוד במידת הצורך)\n* ½ כוס פתיתי שמרי בירה (לא חובה)\n* 1 כפית שום גבישי\n* מלח ופלפל לפי הטעם\n* כמה כפות שמן זית לאפייה / טיגון\n\n## אופן ההכנה (בקיצור)\n\n* מניחים את הירקות המגורדים והטופו על מגבת מטבח וסוחטים כמה שיותר נוזלים.\n* מעבירים לקערה, מוסיפים את שאר המרכיבים ומערבבים עד תערובת יציבה שלא מתפרקת (מוסיפים קמח במידת הצורך).\n* יוצרים קציצות בעובי חצי ס\"מ על תבנית מרופדת בנייר אפייה, מושחים במעט שמן זית ואופים 20–25 דקות ב־190 מעלות עד שמשחימות.\n* מגישים חם עם קצת יוגורט וזעתר מעל.\n\nהערות: גריל ב־5–7 הדקות האחרונות משפר את התוצאה; אפשר גם לטגן 3–4 דקות מכל צד; אפשר להקפיא אחרי האפייה; במקום תפוח אדמה אפשר בטטה.\n\n---\nנשמר ב־2 בדצמבר 2026. המתכון המלא בקישור המקור למעלה.\n"
+    },
+    {
+      "id": "pecan-pie",
+      "name": "פאי פקאן מרובע",
+      "category": "sweet",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "קינוח",
+        "פקאן"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "נדב דהן",
+      "sourceUrl": "https://www.facebook.com/reel/1681914470093655/",
+      "recipeText": "# פאי פקאן מרובע (נדב דהן)\n\nמקור: סרטון פייסבוק של נדב דהן — https://www.facebook.com/reel/1681914470093655/\nתבנית ריבועית 20×20 ס\"מ, כ־16 ריבועים. בלי סוכר מעובד ובלי גלוטן. קראסט שקדים פריך ומילוי פקאן־קרמל דביק וצ'ואי.\n\n## מצרכים\n\n### לקראסט שקדים\n* 200 גרם קמח שקדים (2 כוסות)\n* 40 גרם עמילן טפיוקה או קורנפלור (1/4 כוס)\n* 3 כפות סירופ מייפל (או סירופ אלולוז לגרסה מופחתת סוכר)\n* 1/4 כוס שמן קוקוס מומס (או שמן זית עדין מאוד)\n\n### למילוי פקאן־קרמל\n* 200 גרם פקאנים טבעיים (כ־1 כוס; אפשר לשלב חצי פקאן וחצי מלך/שקדים/קשיו)\n* 1/2 כוס חמאת שקדים טבעית (חלקה) או טחינה גולמית משובחת\n* 1/2 כוס (120 מ\"ל) סירופ מייפל (או סירופ אלולוז)\n* 1/4 כוס חלב שקדים (ללא סוכר) או קרם קוקוס\n* 1 כף קורנפלור או עמילן טפיוקה\n* 1 כפית תמצית וניל טבעית\n* 1/4 כפית מלח אטלנטי גס\n\n## אופן ההכנה (בקיצור)\n\n* מחממים תנור ל־175 מעלות, טורבו. מרפדים תבנית 20×20 בנייר אפייה עם שוליים עודפים.\n* מערבבים את מרכיבי הקראסט לבצק פירורי ולח, מהדקים לתחתית התבנית ואופים 10 דקות עד שמזהיב קלות. מצננים מעט.\n* קוצצים גס כמחצית מהפקאנים, את השאר משאירים שלמים.\n* בסיר קטן על אש נמוכה טורפים את חמאת השקדים, סירופ המייפל, חלב השקדים, הווניל והמלח עד חלק ומבעבע קלות.\n* ממיסים את הקורנפלור/טפיוקה בכ־2 כפות מים קרים, מוסיפים לסיר וטורפים כדקה עד שהקרמל מסמיך ונהיה צ'ואי. מסירים מהאש ומקפלים פנימה את כל הפקאנים.\n* יוצקים על הקראסט, מיישרים, ואופים 15–18 דקות עד שהמילוי מבעבע בעדינות ומתייצב בקצוות (המרכז עדיין רוטט מעט — הוא יתייצב בקירור).\n* מצננים לחלוטין בטמפרטורת החדר (לפחות שעתיים), ואז שעה נוספת במקרר. רק כשהפאי קר ויציב לגמרי שולפים בעזרת שולי הנייר וחותכים לריבועים בסכין שף חדה.\n\n## אחסון ושדרוגים\n\n* נשמר בקופסה אטומה במקרר עד שבועיים; מקפיאים עד חודשיים ומפשירים מהר בטמפרטורת החדר.\n* אפשר להוסיף כף מולסה שחורה למילוי לטעם קרמל עמוק ומעושן יותר (מוסיף מעט פחמימות).\n\n## ערכים תזונתיים (משוער, לריבוע אחד מתוך 16, עם אלולוז)\n\nחלבון 5 גרם, שומן 21 גרם, פחמימות 6 גרם (מתוכן כ־2 גרם סיבים). מינרלים/ויטמינים בולטים: אבץ, מגנזיום, ויטמין E.\n\n---\nנשמר ב־8 בדצמבר 2026. המתכון המלא בקישור המקור למעלה.\n"
+    },
+    {
+      "id": "chocolate-tahini-truffles",
+      "name": "טראפלס שוקולד טחינה",
+      "category": "sweet",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "קינוח",
+        "שוקולד",
+        "טחינה"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "blueberry-loaf-cake",
+      "name": "עוגה בחושה עם אוכמניות",
+      "category": "sweet",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "קינוח",
+        "אוכמניות"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "granola-cookies",
+      "name": "עוגיות גרנולה",
+      "category": "sweet",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "קינוח",
+        "גרנולה"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "bars",
+      "name": "חיתוכיות כלשהן",
+      "category": "sweet",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "קינוח"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "carrot-cake-adva",
+      "name": "עוגת גזר טבעונית ובריאה לאדוה",
+      "category": "baking",
+      "inDraw": false,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "אפייה",
+        "גזר"
+      ],
+      "notes": "לאדוה",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": "# עוגת גזר טבעונית ובריאה לאדוה 🥕\n\nעוגה רכה, עסיסית ואוורירית, עם מתיקות טבעית מהגזר והבננה, ללא תוספת סוכר. מתאימה גם כארוחת ביניים לגן, עם שילוב של פחמימות, חלבון ושומן איכותי.\n\nכמות: תבנית אינגליש קייק קטנה או 10–12 מאפינס.\n\n## מצרכים\n\n* 180 גרם גזר מגורר דק\n* 120 גרם בננה בשלה מעוכה\n* 150 גרם קמח חיטה לבן או כוסמין\n* 50 גרם קמח שיבולת שועל\n* 100 גרם חלב סויה לא ממותק\n* 40 גרם טחינה גולמית\n* 25 גרם שמן קנולה\n* 2 כפיות אבקת אפייה\n* ¼ כפית סודה לשתייה\n* 1 כפית חומץ תפוחים\n* 1 כפית קינמון\n* ½ כפית תמצית וניל (לא חובה)\n\n## אופן ההכנה\n\n* מחממים תנור ל־175 מעלות, חום עליון ותחתון.\n* מערבבים את הבננה המעוכה עם חלב הסויה, הטחינה, השמן, החומץ והווניל.\n* מוסיפים את הגזר המגורר ומערבבים.\n* בקערה נפרדת מערבבים את הקמחים, אבקת האפייה, הסודה לשתייה והקינמון.\n* מאחדים את התערובות ומערבבים רק עד שאין גושי קמח.\n* מעבירים לתבנית מרופדת בנייר אפייה.\n* אופים במשך 35–45 דקות לעוגה או 20–25 דקות למאפינס, עד שקיסם יוצא עם פירורים לחים וללא בלילה רטובה.\n* מצננים לחלוטין לפני החיתוך.\n\n## למה היא מתאימה לגיל שנה?\n\n* גזר ובננה – מספקים סיבים ומתיקות טבעית.\n* טחינה – מוסיפה שומן, סידן וברזל.\n* חלב סויה – מוסיף חלבון.\n* שיבולת שועל – מוסיפה סיבים תזונתיים.\n* ללא תוספת סוכר או מלח וללא חתיכות אגוזים שעלולות להוות סכנת חנק.\n\nהטחינה והסויה מתאימות בתנאי שאדוה כבר נחשפה אליהן. הגישי בחתיכות רכות בגודל שמתאים ליכולת האכילה שלה.\n\n## אחסון והקפאה\n\nאפשר לשמור במקרר עד 3 ימים או להקפיא בפרוסות אישיות עד 3 חודשים.\n\nמומלץ להכין אותה כעוגה ולא כמאפינס אם היא מיועדת בעיקר לאדוה, כדי שהחלק הפנימי יישאר לח ורך יותר ושיהיה נוח לחתוך בכל פעם מנה בגודל הרצוי.\n\n---\nנשמר ב־2 בדצמבר 2026. מקור: מתכון שעדן שלחה לשמירה.\n"
+    },
+    {
+      "id": "roasted-vegetables",
+      "name": "ירקות אפויים בתנור",
+      "category": "side",
+      "inDraw": false,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "תוספת"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "chips",
+      "name": "צ׳יפס",
+      "category": "side",
+      "inDraw": false,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "תוספת"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": "mashed-potatoes",
+      "name": "פירה",
+      "category": "side",
+      "inDraw": false,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "",
+      "family": "",
+      "tags": [
+        "תוספת"
+      ],
+      "notes": "",
+      "sideOptions": [],
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": ""
+    },
+    {
+      "id": 27,
+      "name": "לזניה",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "pasta",
+      "protein": "other",
+      "family": "pasta",
+      "tags": "לזניה, פסטה, אפוי",
+      "notes": "הולכת עם סלט ירקות",
+      "sideOptions": "סלט ירקות",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": null
+    },
+    {
+      "id": 28,
+      "name": "פשטידת כרובית וברוקולי",
+      "category": "main",
+      "inDraw": true,
+      "isSoup": false,
+      "carb": "none",
+      "protein": "other",
+      "family": "",
+      "tags": "פשטידה, כרובית, ברוקולי",
+      "notes": "הולכת עם סלט ירקות",
+      "sideOptions": "סלט ירקות",
+      "sourceLabel": "",
+      "sourceUrl": "",
+      "recipeText": null
+    }
+  ],
+  "freezerItems": [],
+  "freezerUsage": [],
+  "currentWeek": null,
+  "history": []
+}

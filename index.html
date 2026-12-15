@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה מבשלים השבוע?</title>
+<style>
+  :root{
+    --bg:#faf5ec; --card:#fffdf8; --ink:#3d2c1e; --muted:#8a7460;
+    --accent:#b85c38; --accent-soft:#f3e2d3; --green:#5c7a4e; --green-soft:#e6eedd;
+    --line:#e8dcc9; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;font-size:16px}
+  header{background:linear-gradient(135deg,#a34e2c,#c9764a);color:#fff8f0;
+    padding:34px 20px 26px;text-align:center}
+  header h1{margin:0 0 6px;font-size:clamp(28px,6vw,42px)}
+  header p{margin:0;opacity:.92}
+  main{max-width:920px;margin:0 auto;padding:18px 14px 48px}
+  section{margin-top:26px}
+  h2{font-size:22px;margin:0 0 12px}
+  h3{font-size:17px;margin:18px 0 8px;color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(90,60,30,.06)}
+  .note{background:var(--green-soft);border:1px solid #cfdcbf;border-radius:var(--radius);
+    padding:12px 16px;margin-bottom:14px}
+  .error{background:#fbe9e4;border:1px solid #eec2b4;border-radius:var(--radius);padding:16px}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+  .controls label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+  select,input[type=search]{font:inherit;padding:8px 10px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=search]{width:100%;margin-bottom:12px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:7px 14px}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;
+    padding:10px 22px;font-weight:700}
+  button.small{padding:4px 11px;font-size:14px}
+  button.locked{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+  .slot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .slot .name{font-size:19px;font-weight:700}
+  .slot .meta{color:var(--muted);font-size:14px;width:100%}
+  .slot .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{display:inline-block;background:var(--accent-soft);color:#7c3f21;border-radius:999px;
+    padding:1px 10px;font-size:13px;margin-inline-end:4px}
+  .tag.green{background:var(--green-soft);color:#3f5a33}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .dish{cursor:default}
+  .dish .name{font-weight:700;font-size:17px}
+  .dish.clickable{cursor:pointer}
+  .dish.clickable:hover{border-color:var(--accent)}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:14px}
+  .recipe{white-space:normal}
+  .recipe h1{font-size:24px}.recipe h2{font-size:19px;margin-top:18px}.recipe h3{font-size:16px}
+  .recipe ul{padding-inline-start:22px;margin:6px 0}
+  .recipe hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+  a{color:var(--accent)}
+  .hidden{display:none}
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
+  .toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);
+    background:#3d2c1e;color:#fff8f0;padding:10px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center;z-index:10}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>מה מבשלים השבוע? 🍲</h1>
+  <p>הרשימה של עדן ווואב — מגרילים, מבשלים, ולא חושבים יותר מדי</p>
+</header>
+<main id="app">
+  <p class="muted">טוען את הנתונים…</p>
+</main>
+<footer id="footer"></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const SERVING_OPTIONS = {
+  flexible: ["קוסקוס","קינואה","אורז"],
+  rice_noodles: ["קוסקוס","קינואה","אורז","אטריות"],
+  salad_or_rice: ["סלט וטחינה","אורז"]
+};
+const CATEGORY_LABELS = {main:"מנות עיקריות", sweet:"קינוחים", baking:"אפייה", side:"תוספות"};
+let DATA = null;
+let slots = [];        // {dishId, locked, serving, side}
+let dessertSlots = []; // {dishId, locked}
+let freezerSlots = []; // {freezerItemId, name}
+let drawCount = 3, dessertCount = 1;
+
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dishById = id => DATA.dishes.find(d => d.id === id);
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function lastWeekDishIds(){
+  if(!DATA.settings.avoidLastWeek || !DATA.history.length) return new Set();
+  const last = DATA.history[DATA.history.length-1];
+  const ids = new Set();
+  (last.slots||[]).forEach(s=>{ if(s.dishId) ids.add(s.dishId); });
+  (last.dishIds||[]).forEach(id=>ids.add(id));
+  return ids;
+}
+
+/* Hard rules against a set of already-chosen dishes.
+   softChamin=true forbids חמין together with a soup (soft rule, relaxed if needed). */
+function fitsRules(dish, chosen, softChamin){
+  if(dish.carb==="pasta" && chosen.some(d=>d.carb==="pasta")) return false;
+  if(dish.isSoup && chosen.some(d=>d.isSoup)) return false;
+  if(softChamin){
+    if(dish.family==="chamin" && chosen.some(d=>d.isSoup)) return false;
+    if(dish.isSoup && chosen.some(d=>d.family==="chamin")) return false;
+  }
+  return true;
+}
+
+function pickMains(count, lockedDishes){
+  const avoid = lastWeekDishIds();
+  const pool = DATA.dishes.filter(d=>d.category==="main" && d.inDraw && !lockedDishes.includes(d));
+  const tofuCap = Math.max(1, Math.ceil(count/2));
+  // Passes relax soft constraints gradually: avoid-last-week, tofu cap, chamin+soup.
+  const passes = [
+    {avoid:true,  tofuCap:tofuCap, softChamin:true},
+    {avoid:true,  tofuCap:99,      softChamin:true},
+    {avoid:false, tofuCap:tofuCap, softChamin:true},
+    {avoid:false, tofuCap:99,      softChamin:true},
+    {avoid:false, tofuCap:99,      softChamin:false}
+  ];
+  for(const pass of passes){
+    const chosen=[...lockedDishes];
+    const candidates = shuffle(pool.filter(d=>!(pass.avoid && avoid.has(d.id))));
+    // Gentle tofu spread: try non-tofu first when tofu is already well represented.
+    candidates.sort((a,b)=>{
+      const tofuChosen = chosen.filter(d=>d.protein==="tofu").length;
+      const score = d => (d.protein==="tofu" && tofuChosen>=1) ? 1 : 0;
+      return score(a)-score(b);
+    });
+    for(const cand of candidates){
+      if(chosen.length>=count) break;
+      if(cand.protein==="tofu" && chosen.filter(d=>d.protein==="tofu").length>=pass.tofuCap) continue;
+      if(!fitsRules(cand, chosen, pass.softChamin)) continue;
+      chosen.push(cand);
+    }
+    if(chosen.length>=count) return chosen.slice(0,count);
+  }
+  return lockedDishes;
+}
+
+function assignServings(slotList){
+  const carbSlots = slotList.filter(s=>SERVING_OPTIONS[dishById(s.dishId).carb]);
+  // At most one rice: pick at most one carb slot to get rice, others get varied non-rice options.
+  const riceIdx = carbSlots.length ? Math.floor(Math.random()*(carbSlots.length+1))-1 : -1; // -1 = no rice
+  let rotate = Math.floor(Math.random()*3);
+  carbSlots.forEach((s,i)=>{
+    const opts = SERVING_OPTIONS[dishById(s.dishId).carb];
+    if(i===riceIdx && opts.includes("אורז")){ s.serving="אורז"; return; }
+    const nonRice = opts.filter(o=>o!=="אורז");
+    s.serving = nonRice[rotate % nonRice.length]; rotate++;
+  });
+  slotList.forEach(s=>{
+    const d=dishById(s.dishId);
+    if(!SERVING_OPTIONS[d.carb]) s.serving="";
+    if(d.sideOptions && d.sideOptions.length && !s.side)
+      s.side = d.sideOptions[Math.floor(Math.random()*d.sideOptions.length)];
+  });
+}
+
+function drawAll(){
+  const locked = slots.filter(s=>s.locked);
+  const lockedDishes = locked.map(s=>dishById(s.dishId)).filter(Boolean);
+  const picked = pickMains(drawCount, lockedDishes);
+  slots = picked.map(d=>{
+    const old = locked.find(s=>s.dishId===d.id);
+    return old || {dishId:d.id, locked:false, serving:"", side:""};
+  });
+  assignServings(slots);
+  const lockedDesserts = dessertSlots.filter(s=>s.locked);
+  const dessertPool = shuffle(DATA.dishes.filter(d=>d.category==="sweet" && d.inDraw &&
+    !lockedDesserts.some(s=>s.dishId===d.id)));
+  dessertSlots = [...lockedDesserts,
+    ...dessertPool.slice(0, Math.max(0,dessertCount-lockedDesserts.length))
+      .map(d=>({dishId:d.id, locked:false}))].slice(0,dessertCount);
+  renderWeek();
+}
+
+function redrawSlot(i){
+  const others = slots.filter((_,j)=>j!==i).map(s=>dishById(s.dishId));
+  const avoid = lastWeekDishIds();
+  let pool = DATA.dishes.filter(d=>d.category==="main" && d.inDraw &&
+    d.id!==slots[i].dishId && !others.includes(d) && fitsRules(d, others, true));
+  const fresh = pool.filter(d=>!avoid.has(d.id));
+  if(fresh.length) pool = fresh;
+  const tofuOthers = others.filter(d=>d.protein==="tofu").length;
+  const lessTofu = pool.filter(d=>!(d.protein==="tofu" && tofuOthers>=2));
+  if(lessTofu.length) pool = lessTofu;
+  if(!pool.length){ toast("אין מנה אחרת שמתאימה לחוקים כרגע"); return; }
+  const pick = shuffle(pool)[0];
+  slots[i] = {dishId:pick.id, locked:false, serving:"", side:""};
+  // Keep other servings, but reassign if the new dish needs one and rice is free/taken.
+  const riceTaken = slots.some((s,j)=>j!==i && s.serving==="אורז");
+  const opts = SERVING_OPTIONS[pick.carb];
+  if(opts){
+    const nonRice = opts.filter(o=>o!=="אורז");
+    slots[i].serving = (!riceTaken && Math.random()<0.4) ? "אורז"
+      : nonRice[Math.floor(Math.random()*nonRice.length)];
+  }
+  if(pick.sideOptions && pick.sideOptions.length)
+    slots[i].side = pick.sideOptions[Math.floor(Math.random()*pick.sideOptions.length)];
+  renderWeek();
+}
+
+function redrawDessert(i){
+  const others = dessertSlots.filter((_,j)=>j!==i).map(s=>s.dishId);
+  const pool = DATA.dishes.filter(d=>d.category==="sweet" && d.inDraw &&
+    d.id!==dessertSlots[i].dishId && !others.includes(d.id));
+  if(!pool.length){ toast("אין קינוח אחר ברשימה"); return; }
+  dessertSlots[i] = {dishId:shuffle(pool)[0].id, locked:false};
+  renderWeek();
+}
+
+function cycleServing(i){
+  const d = dishById(slots[i].dishId);
+  const opts = SERVING_OPTIONS[d.carb]; if(!opts) return;
+  const cur = opts.indexOf(slots[i].serving);
+  for(let step=1; step<=opts.length; step++){
+    const next = opts[(cur+step)%opts.length];
+    if(next==="אורז" && slots.some((s,j)=>j!==i && s.serving==="אורז")){
+      toast("כבר יש מנה עם אורז השבוע"); continue;
+    }
+    slots[i].serving = next; renderWeek(); return;
+  }
+}
+
+function cycleSide(i){
+  const d = dishById(slots[i].dishId);
+  if(!d.sideOptions || d.sideOptions.length<2) return;
+  const cur = d.sideOptions.indexOf(slots[i].side);
+  slots[i].side = d.sideOptions[(cur+1)%d.sideOptions.length];
+  renderWeek();
+}
+
+function dishTags(d){
+  const tags=[];
+  if(d.carb==="pasta") tags.push("פסטה");
+  if(d.isSoup) tags.push("מרק");
+  if(d.protein==="tofu") tags.push("טופו");
+  if(d.family==="chamin") tags.push("סיר שבת");
+  return tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+}
+
+function slotCard(s,i){
+  const d=dishById(s.dishId); if(!d) return "";
+  const meta=[];
+  if(s.serving) meta.push(`מוגש עם ${esc(s.serving)}`);
+  if(s.side) meta.push(`תוספת: ${esc(s.side)}`);
+  if(d.notes) meta.push(esc(d.notes));
+  return `<div class="card slot">
+    <div><span class="name">${esc(d.name)}</span> ${dishTags(d)}</div>
+    <div class="actions">
+      ${SERVING_OPTIONS[d.carb] ? `<button class="small" onclick="cycleServing(${i})">החלף פחמימה</button>`:""}
+      ${d.sideOptions && d.sideOptions.length>1 ? `<button class="small" onclick="cycleSide(${i})">החלף תוספת</button>`:""}
+      <button class="small ${s.locked?"locked":""}" onclick="slots[${i}].locked=!slots[${i}].locked;renderWeek()">${s.locked?"🔒 נעול":"נעל"}</button>
+      <button class="small" onclick="redrawSlot(${i})">הגרל מחדש</button>
+    </div>
+    ${meta.length?`<div class="meta">${meta.join(" · ")}</div>`:""}
+  </div>`;
+}
+
+function renderWeek(){
+  const el=$("#week"); if(!el) return;
+  let html = slots.map(slotCard).join("");
+  html += freezerSlots.map((f,i)=>`<div class="card slot">
+      <div><span class="name">${esc(f.name)}</span> <span class="tag green">מהמקפיא ❄️</span></div>
+      <div class="actions"><button class="small" onclick="freezerSlots.splice(${i},1);renderWeek()">הסר</button></div>
+      <div class="meta">במקום לבשל. כשמשתמשים — לספר ל־Muse בקבוצה כדי לעדכן את המקפיא.</div>
+    </div>`).join("");
+  if(dessertSlots.length){
+    html += `<h3>קינוחים 🍮</h3>` + dessertSlots.map((s,i)=>{
+      const d=dishById(s.dishId); if(!d) return "";
+      return `<div class="card slot">
+        <div><span class="name">${esc(d.name)}</span></div>
+        <div class="actions">
+          <button class="small ${s.locked?"locked":""}" onclick="dessertSlots[${i}].locked=!dessertSlots[${i}].locked;renderWeek()">${s.locked?"🔒 נעול":"נעל"}</button>
+          <button class="small" onclick="redrawDessert(${i})">הגרל מחדש</button>
+        </div></div>`;
+    }).join("");
+  }
+  el.innerHTML = html || `<p class="muted">עוד לא הוגרל שבוע. לחצו על ״הגרל שבוע״.</p>`;
+}
+
+function renderMarkdown(text){
+  const lines = esc(text).split(/\r?\n/);
+  let html="", inList=false;
+  const inline = s => s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  for(const line of lines){
+    const t=line.trim();
+    if(/^#{1,3}\s/.test(t)){
+      if(inList){html+="</ul>";inList=false;}
+      const level=t.match(/^#+/)[0].length;
+      html+=`<h${level}>${inline(t.replace(/^#+\s*/,""))}</h${level}>`;
+    } else if(/^[-*]\s/.test(t)){
+      if(!inList){html+="<ul>";inList=true;}
+      html+=`<li>${inline(t.replace(/^[-*]\s*/,""))}</li>`;
+    } else if(t==="---"){
+      if(inList){html+="</ul>";inList=false;}
+      html+="<hr>";
+    } else if(t){
+      if(inList){html+="</ul>";inList=false;}
+      html+=`<p>${inline(t)}</p>`;
+    }
+  }
+  if(inList) html+="</ul>";
+  return html;
+}
+
+function showRecipe(id){
+  const d=dishById(id); if(!d || !d.recipeText) return;
+  const box=$("#recipeBox");
+  box.innerHTML=`<div class="card recipe">
+    <button class="small" onclick="document.querySelector('#recipeBox').innerHTML=''">סגור ✕</button>
+    ${renderMarkdown(d.recipeText)}
+    ${d.sourceUrl?`<p class="small muted">מקור: <a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(d.sourceLabel||d.sourceUrl)}</a></p>`:""}
+  </div>`;
+  box.scrollIntoView({behavior:"smooth"});
+}
+
+function renderCollection(filter=""){
+  const el=$("#collection"); if(!el) return;
+  const q=filter.trim();
+  let html="";
+  for(const cat of ["main","sweet","baking","side"]){
+    const dishes=DATA.dishes.filter(d=>d.category===cat &&
+      (!q || d.name.includes(q) || (d.tags||[]).some(t=>t.includes(q))));
+    if(!dishes.length) continue;
+    html+=`<h3>${CATEGORY_LABELS[cat]}</h3><div class="grid">`;
+    html+=dishes.map(d=>`<div class="card dish ${d.recipeText?"clickable":""}"
+        ${d.recipeText?`onclick="showRecipe('${esc(d.id)}')"`:""}>
+      <div class="name">${esc(d.name)}</div>
+      <div>${dishTags(d)}${d.inDraw?`<span class="tag green">בהגרלה</span>`:""}</div>
+      ${d.notes?`<div class="small muted">${esc(d.notes)}</div>`:""}
+      ${d.sideOptions && d.sideOptions.length?`<div class="small muted">תוספות: ${esc(d.sideOptions.join(", "))}</div>`:""}
+      ${d.recipeText?`<div class="small">לחצו למתכון המלא ←</div>`:""}
+      ${d.sourceLabel?`<div class="small muted">מקור: ${esc(d.sourceLabel)}</div>`:""}
+    </div>`).join("");
+    html+="</div>";
+  }
+  el.innerHTML=html || `<p class="muted">לא נמצאו מנות.</p>`;
+}
+
+function slotName(s){
+  if(s.name) return s.name;
+  const d=s.dishId && dishById(s.dishId);
+  return d ? d.name : "";
+}
+
+function renderStatic(){
+  const cw=DATA.currentWeek;
+  const currentHtml = cw && cw.slots && cw.slots.length
+    ? `<section><h2>השבוע הנוכחי 📌</h2>${cw.label?`<p class="muted">${esc(cw.label)}</p>`:""}
+       ${cw.slots.map(s=>`<div class="card slot"><div><span class="name">${esc(slotName(s))}</span>
+         ${s.freezer?" <span class=\"tag green\">מהמקפיא ❄️</span>":""}</div>
+         ${(s.serving||s.side)?`<div class="meta">${[s.serving?"מוגש עם "+esc(s.serving):"",s.side?"תוספת: "+esc(s.side):""].filter(Boolean).join(" · ")}</div>`:""}
+       </div>`).join("")}</section>`
+    : "";
+  const freezerHtml = `<section><h2>המקפיא ❄️</h2>
+    ${DATA.freezerItems.length ? `<div class="card"><table>
+      <tr><th>מנה</th><th>כמות</th><th>הוקפא</th><th>הערות</th><th></th></tr>
+      ${DATA.freezerItems.map((f,i)=>`<tr>
+        <td>${esc(f.name)}</td><td>${esc(f.quantity ?? "")}</td>
+        <td>${esc(f.frozenDate||"")}</td><td>${esc(f.notes||"")}</td>
+        <td><button class="small" onclick="slotFreezer(${i})">שבץ בשבוע</button></td></tr>`).join("")}
+      </table></div>`
+    : `<div class="card muted">המקפיא ריק כרגע. הקפאתם משהו? כתבו ל־Muse בקבוצה והוא יתווסף לכאן.</div>`}
+    ${DATA.freezerUsage.length?`<h3>שימושים אחרונים</h3><div class="card">${
+      [...DATA.freezerUsage].reverse().slice(0,10).map(u=>
+        `<div>${esc(u.date||"")} — ${esc(u.name)}${u.quantity?` (${esc(u.quantity)})`:""}</div>`).join("")
+    }</div>`:""}
+  </section>`;
+  const historyHtml = DATA.history.length
+    ? `<section><h2>שבועות קודמים 🗓️</h2>${[...DATA.history].reverse().map(w=>
+        `<div class="card"><strong>${esc(w.label||w.date||"שבוע")}</strong>
+         <div class="muted">${(w.slots||[]).map(s=>esc(slotName(s))).filter(Boolean).join(" · ")}</div></div>`).join("")}
+       </section>`
+    : "";
+  return currentHtml + freezerHtml + historyHtml;
+}
+
+function slotFreezer(i){
+  const f=DATA.freezerItems[i]; if(!f) return;
+  freezerSlots.push({freezerItemId:f.id||"", name:f.name});
+  renderWeek();
+  $("#weekSection").scrollIntoView({behavior:"smooth"});
+  toast("שובץ בשבוע. כשמשתמשים, לספר ל־Muse בקבוצה ❄️");
+}
+
+function render(){
+  drawCount = DATA.settings.drawCount || 3;
+  dessertCount = DATA.settings.dessertCount ?? 1;
+  $("#app").innerHTML = `
+    <div class="note">💬 האתר הזה לקריאה ולהגרלה. כדי לשמור שבוע, לעדכן את המקפיא או להוסיף מנה —
+      כתבו ל־Muse בקבוצת הוואטסאפ הייעודית, והוא יעדכן את הנתונים כאן לשניכם.</div>
+    <section id="weekSection"><h2>הגרלת השבוע 🎲</h2>
+      <div class="card"><div class="controls">
+        <label>מנות
+          <select id="drawCount" onchange="drawCount=+this.value">
+            ${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===drawCount?"selected":""}>${n}</option>`).join("")}
+          </select></label>
+        <label>קינוחים
+          <select id="dessertCount" onchange="dessertCount=+this.value">
+            ${[0,1,2].map(n=>`<option value="${n}" ${n===dessertCount?"selected":""}>${n}</option>`).join("")}
+          </select></label>
+        <button class="primary" onclick="drawAll()">הגרל שבוע</button>
+      </div>
+      <p class="small muted">החוקים: מקסימום פסטה אחת, מרק אחד ומנה אחת עם אורז.
+        מנות נעולות נשארות בהגרלה מחדש. ההגרלה כאן מקומית — לשמירת השבוע כתבו ל־Muse בקבוצה.</p>
+      </div>
+      <div id="week"></div>
+    </section>
+    <div id="staticSections">${renderStatic()}</div>
+    <section><h2>האוסף 📖</h2>
+      <input type="search" placeholder="חיפוש מנה…" oninput="renderCollection(this.value)">
+      <div id="recipeBox"></div>
+      <div id="collection"></div>
+    </section>`;
+  $("#footer").textContent = DATA.updatedAt ? `עודכן לאחרונה: ${DATA.updatedAt}` : "";
+  renderWeek();
+  renderCollection();
+}
+
+fetch("./data.json?v=" + Date.now())
+  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>{ DATA=data; render(); })
+  .catch(()=>{
+    $("#app").innerHTML=`<div class="error"><strong>אופס, לא הצלחנו לטעון את הנתונים 😕</strong>
+      <p>יכול להיות שהחיבור נקטע או שקובץ הנתונים מתעדכן ברגע זה. נסו לרענן את הדף בעוד רגע,
+      ואם זה ממשיך — כתבו ל־Muse בקבוצה.</p></div>`;
+  });
+</script>
+</body>
+</html>
