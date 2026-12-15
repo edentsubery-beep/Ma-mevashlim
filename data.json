@@ -106,12 +106,121 @@
       ],
       "notes": "מוגש עם קוסקוס, קינואה או אורז",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "The Curious Chickpea",
+      "sourceUrl": "https://www.thecuriouschickpea.com/vegan-malai-kofta-indian-dumplings-in-curry-tomato-cream-sauce/",
       "recipeText": "",
-      "adaptationNotes": "",
+      "adaptationNotes": "בלי קסורי מתי (עלי חילבה מיובשים) ובלי זרעי חילבה, ובלי כוסברה לקישוט",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "תפוחי אדמה",
+          "amount": 570,
+          "unit": "גרם",
+          "note": "לקופתה"
+        },
+        {
+          "name": "טופו קשה",
+          "amount": 450,
+          "unit": "גרם",
+          "note": "לקופתה"
+        },
+        {
+          "name": "קורנפלור",
+          "amount": 0.5,
+          "unit": "כוס",
+          "note": "או עמילן ערער, ועוד לפי הצורך"
+        },
+        {
+          "name": "מיץ לימון",
+          "amount": 1,
+          "unit": "כף",
+          "note": ""
+        },
+        {
+          "name": "גראם מסאלה",
+          "amount": 2,
+          "unit": "כפיות",
+          "note": "לקופתה"
+        },
+        {
+          "name": "מלח",
+          "amount": 1.75,
+          "unit": "כפיות",
+          "note": "לקופתה"
+        },
+        {
+          "name": "אפונה ירוקה קפואה",
+          "amount": 140,
+          "unit": "גרם",
+          "note": "כוס אחת"
+        },
+        {
+          "name": "שמן לטיגון או לאפייה",
+          "amount": "",
+          "unit": "",
+          "note": "לפי שיטת ההכנה"
+        },
+        {
+          "name": "בצל צהוב גדול",
+          "amount": 1,
+          "unit": "יחידה",
+          "note": "לרוטב"
+        },
+        {
+          "name": "עגבניות חתוכות משומרות",
+          "amount": 907,
+          "unit": "גרם",
+          "note": "קופסה גדולה או כ־2 קופסאות של 400 גרם, עם הנוזלים"
+        },
+        {
+          "name": "קשיו",
+          "amount": 35,
+          "unit": "גרם",
+          "note": "לרוטב"
+        },
+        {
+          "name": "שום",
+          "amount": 4,
+          "unit": "שיניים",
+          "note": ""
+        },
+        {
+          "name": "ג׳ינג׳ר טרי",
+          "amount": 1,
+          "unit": "חתיכה של כ־2.5 ס״מ",
+          "note": ""
+        },
+        {
+          "name": "גראם מסאלה",
+          "amount": 1.5,
+          "unit": "כפיות",
+          "note": "לרוטב"
+        },
+        {
+          "name": "כורכום טחון",
+          "amount": 1,
+          "unit": "כפית",
+          "note": ""
+        },
+        {
+          "name": "פלפל קאיין",
+          "amount": 0.5,
+          "unit": "כפית",
+          "note": ""
+        },
+        {
+          "name": "מלח",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לרוטב"
+        },
+        {
+          "name": "חלב קוקוס",
+          "amount": 400,
+          "unit": "מ״ל",
+          "note": "פחית אחת"
+        }
+      ]
     },
     {
       "id": "tofu-malai",
@@ -128,12 +237,85 @@
       ],
       "notes": "מוגש עם קוסקוס, קינואה או אורז",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "The Curious Chickpea (הרוטב)",
+      "sourceUrl": "https://www.thecuriouschickpea.com/vegan-malai-kofta-indian-dumplings-in-curry-tomato-cream-sauce/",
       "recipeText": "",
-      "adaptationNotes": "",
+      "adaptationNotes": "מכינים את רוטב המלאי כופתה בלי קסורי מתי/זרעי חילבה ובלי כוסברה לקישוט; במקום קופתה מטגנים 1.2 קילו טופו שיהיה קריספי ושמים עם הרוטב בזמן ההגשה",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "טופו",
+          "amount": 1200,
+          "unit": "גרם",
+          "note": "לטיגון עד קריספי, מוסיפים לרוטב בזמן ההגשה"
+        },
+        {
+          "name": "שמן לטיגון",
+          "amount": "",
+          "unit": "",
+          "note": ""
+        },
+        {
+          "name": "בצל צהוב גדול",
+          "amount": 1,
+          "unit": "יחידה",
+          "note": "לרוטב"
+        },
+        {
+          "name": "עגבניות חתוכות משומרות",
+          "amount": 907,
+          "unit": "גרם",
+          "note": "קופסה גדולה או כ־2 קופסאות של 400 גרם, עם הנוזלים"
+        },
+        {
+          "name": "קשיו",
+          "amount": 35,
+          "unit": "גרם",
+          "note": "לרוטב"
+        },
+        {
+          "name": "שום",
+          "amount": 4,
+          "unit": "שיניים",
+          "note": ""
+        },
+        {
+          "name": "ג׳ינג׳ר טרי",
+          "amount": 1,
+          "unit": "חתיכה של כ־2.5 ס״מ",
+          "note": ""
+        },
+        {
+          "name": "גראם מסאלה",
+          "amount": 1.5,
+          "unit": "כפיות",
+          "note": "לרוטב"
+        },
+        {
+          "name": "כורכום טחון",
+          "amount": 1,
+          "unit": "כפית",
+          "note": ""
+        },
+        {
+          "name": "פלפל קאיין",
+          "amount": 0.5,
+          "unit": "כפית",
+          "note": ""
+        },
+        {
+          "name": "מלח",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לרוטב"
+        },
+        {
+          "name": "חלב קוקוס",
+          "amount": 400,
+          "unit": "מ״ל",
+          "note": "פחית אחת"
+        }
+      ]
     },
     {
       "id": "tofu-meatballs-tomato",
