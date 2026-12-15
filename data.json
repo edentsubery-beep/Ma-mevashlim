@@ -765,9 +765,11 @@
       "carb": "pasta",
       "protein": "other",
       "family": "pasta",
-      "tags": "לזניה, פסטה, אפוי",
+      "tags": [],
       "notes": "הולכת עם סלט ירקות",
-      "sideOptions": "סלט ירקות",
+      "sideOptions": [
+        "סלט ירקות"
+      ],
       "sourceLabel": "",
       "sourceUrl": "",
       "recipeText": null,
@@ -784,9 +786,11 @@
       "carb": "none",
       "protein": "other",
       "family": "",
-      "tags": "פשטידה, כרובית, ברוקולי",
+      "tags": [],
       "notes": "הולכת עם סלט ירקות",
-      "sideOptions": "סלט ירקות",
+      "sideOptions": [
+        "סלט ירקות"
+      ],
       "sourceLabel": "",
       "sourceUrl": "",
       "recipeText": null,
