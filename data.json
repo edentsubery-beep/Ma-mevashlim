@@ -1510,7 +1510,15 @@
       "ingredients": []
     }
   ],
-  "freezerItems": [],
+  "freezerItems": [
+    {
+      "id": "freezer-bolognese-sauce-20261215",
+      "name": "רוטב בולונז",
+      "quantity": 1,
+      "frozenDate": "2026-12-15",
+      "notes": "נרשם בקבוצת מה במקפיא"
+    }
+  ],
   "freezerUsage": [],
   "currentWeek": null,
   "history": [],
