@@ -20,12 +20,103 @@
       ],
       "notes": "",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "The Kitchen Coach",
+      "sourceUrl": "https://www.thekitchencoach.co.il/%D7%A8%D7%95%D7%98%D7%91-%D7%91%D7%95%D7%9C%D7%95%D7%A0%D7%96-%D7%A4%D7%A1%D7%98%D7%94-%D7%9E%D7%AA%D7%9B%D7%95%D7%9F/",
       "recipeText": "",
-      "adaptationNotes": "",
-      "scaleFactor": 1,
-      "ingredients": []
+      "adaptationNotes": "מכינים פי 2 ומחליפים את הבשר בטחון צמחי",
+      "scaleFactor": 2,
+      "ingredients": [
+        {
+          "name": "בצל בינוני",
+          "amount": 2,
+          "unit": "יחידות",
+          "note": ""
+        },
+        {
+          "name": "סלרי",
+          "amount": 4,
+          "unit": "גבעולים",
+          "note": ""
+        },
+        {
+          "name": "כרישה בינונית",
+          "amount": 2,
+          "unit": "יחידות",
+          "note": "רשות"
+        },
+        {
+          "name": "שום",
+          "amount": 8,
+          "unit": "שיניים",
+          "note": ""
+        },
+        {
+          "name": "גזר",
+          "amount": 4,
+          "unit": "יחידות",
+          "note": "רשות"
+        },
+        {
+          "name": "שמן זית",
+          "amount": 8,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "טחון צמחי",
+          "amount": 1000,
+          "unit": "גרם",
+          "note": ""
+        },
+        {
+          "name": "טימין",
+          "amount": 9,
+          "unit": "גבעולים",
+          "note": "העלים"
+        },
+        {
+          "name": "יין אדום או לבן",
+          "amount": 4,
+          "unit": "כוסות",
+          "note": "אפשר פחות"
+        },
+        {
+          "name": "רוטב סויה",
+          "amount": 4,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "פאסאטה או עגבניות משומרות",
+          "amount": 1600,
+          "unit": "גרם",
+          "note": "2 בקבוקי פאסאטה או 1600 גרם עגבניות"
+        },
+        {
+          "name": "עגבנייה טרייה בשלה",
+          "amount": 2,
+          "unit": "יחידות",
+          "note": "רשות"
+        },
+        {
+          "name": "בזיליקום",
+          "amount": 2,
+          "unit": "חופנים",
+          "note": ""
+        },
+        {
+          "name": "מלח ופלפל שחור",
+          "amount": "",
+          "unit": "",
+          "note": "לפי הטעם"
+        },
+        {
+          "name": "פסטה",
+          "amount": 1000,
+          "unit": "גרם",
+          "note": "פטוצ׳יני, פפרדלה, לינגוויני, פנה או פרפלה"
+        }
+      ]
     },
     {
       "id": "pasta-sweet-potato-cream",
@@ -64,12 +155,73 @@
       ],
       "notes": "מוגש עם קוסקוס, קינואה או אורז",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "The Kitchen Coach",
+      "sourceUrl": "https://www.thekitchencoach.co.il/%D7%93%D7%90%D7%9C-%D7%AA%D7%91%D7%A9%D7%99%D7%9C-%D7%A2%D7%93%D7%A9%D7%99%D7%9D/",
       "recipeText": "",
-      "adaptationNotes": "",
+      "adaptationNotes": "בלי כוסברה טרייה (אמיר לא אוהב)",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "עדשים כתומות",
+          "amount": 400,
+          "unit": "גרם",
+          "note": "2 כוסות"
+        },
+        {
+          "name": "בצל סגול קטן",
+          "amount": 2,
+          "unit": "יחידות",
+          "note": "או אחד בינוני"
+        },
+        {
+          "name": "ג׳ינג׳ר",
+          "amount": 1,
+          "unit": "חתיכה קטנה",
+          "note": ""
+        },
+        {
+          "name": "שום",
+          "amount": 4,
+          "unit": "שיניים",
+          "note": ""
+        },
+        {
+          "name": "שמן זית או שמן קוקוס",
+          "amount": 3,
+          "unit": "כפות",
+          "note": "ועוד רבע כוס לתבלינים"
+        },
+        {
+          "name": "כורכום",
+          "amount": 1,
+          "unit": "כפית",
+          "note": ""
+        },
+        {
+          "name": "מלח גס",
+          "amount": 1,
+          "unit": "כפית שטוחה",
+          "note": ""
+        },
+        {
+          "name": "זרעי חרדל או כמון",
+          "amount": 1,
+          "unit": "כפית שטוחה",
+          "note": "לתוספת התבלינים"
+        },
+        {
+          "name": "זרעי כוסברה",
+          "amount": 1,
+          "unit": "כפית שטוחה",
+          "note": "לתוספת התבלינים"
+        },
+        {
+          "name": "אבקת קארי",
+          "amount": 2,
+          "unit": "כפיות",
+          "note": "או קארי/חוויאג׳ + בהרט/ראס אל חנות/גראם מסאלה"
+        }
+      ]
     },
     {
       "id": "curry",
@@ -85,12 +237,85 @@
       ],
       "notes": "מוגש עם קוסקוס, קינואה, אורז או אטריות",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "The Kitchen Coach",
+      "sourceUrl": "https://www.thekitchencoach.co.il/%D7%AA%D7%91%D7%A9%D7%99%D7%9C-%D7%A7%D7%90%D7%A8%D7%99-%D7%95%D7%A7%D7%95%D7%A7%D7%95%D7%A1/",
       "recipeText": "",
-      "adaptationNotes": "",
-      "scaleFactor": 1,
-      "ingredients": []
+      "adaptationNotes": "מכינים פי 2. בלי כוסברה להגשה (אמיר לא אוהב), אפשר בזיליקום",
+      "scaleFactor": 2,
+      "ingredients": [
+        {
+          "name": "טופו קשה",
+          "amount": 600,
+          "unit": "גרם",
+          "note": ""
+        },
+        {
+          "name": "שמן צמחי",
+          "amount": 12,
+          "unit": "כפות",
+          "note": "לטיגון הטופו והקארי, מומלץ קוקוס"
+        },
+        {
+          "name": "ממרח קארי אדום",
+          "amount": 3,
+          "unit": "כפות",
+          "note": "2–4 כפות, או ממרח קארי אחר"
+        },
+        {
+          "name": "קרם קוקוס",
+          "amount": 800,
+          "unit": "מ״ל",
+          "note": "2 קופסאות"
+        },
+        {
+          "name": "עלי קפיר ליים",
+          "amount": 3,
+          "unit": "יחידות",
+          "note": "רשות"
+        },
+        {
+          "name": "סוכר חום",
+          "amount": 2,
+          "unit": "כפיות",
+          "note": ""
+        },
+        {
+          "name": "רוטב סויה",
+          "amount": 3,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "אפונה ירוקה קפואה",
+          "amount": 2,
+          "unit": "חופנים גדולים",
+          "note": ""
+        },
+        {
+          "name": "קישוא קטן",
+          "amount": 3,
+          "unit": "יחידות",
+          "note": ""
+        },
+        {
+          "name": "ברוקולי",
+          "amount": 2,
+          "unit": "ראשים קטנים",
+          "note": ""
+        },
+        {
+          "name": "עלי בייבי תרד",
+          "amount": 2,
+          "unit": "חופנים גדולים",
+          "note": ""
+        },
+        {
+          "name": "עלי בזיליקום",
+          "amount": 1,
+          "unit": "כוס",
+          "note": "להגשה, רשות"
+        }
+      ]
     },
     {
       "id": "malai-kofta",
@@ -331,12 +556,91 @@
       ],
       "notes": "",
       "sideOptions": [],
-      "sourceLabel": "",
+      "sourceLabel": "מיכל (וואטסאפ, 3 באוקטובר 2026)",
       "sourceUrl": "",
       "recipeText": "",
-      "adaptationNotes": "",
+      "adaptationNotes": "המתכון שמיכל שלחה. הרוטב של עדן ואמיר: רוטב עגבניות פשוט מ־800 גרם עגבניות מרוסקות, ומוסיפים גם חומוס שימורים. בלי כוסברה (אמיר לא אוהב)",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "טופו",
+          "amount": 600,
+          "unit": "גרם",
+          "note": "סחוט ומפורר, לקציצות"
+        },
+        {
+          "name": "בצל",
+          "amount": 1,
+          "unit": "יחידה",
+          "note": "לקציצות, מיכל לאחרונה מוותרת"
+        },
+        {
+          "name": "שום כתוש",
+          "amount": "",
+          "unit": "",
+          "note": "לקציצות"
+        },
+        {
+          "name": "שיבולת שועל",
+          "amount": 10,
+          "unit": "כפות",
+          "note": "לקציצות"
+        },
+        {
+          "name": "קמח",
+          "amount": 2,
+          "unit": "כפות",
+          "note": "לקציצות"
+        },
+        {
+          "name": "רסק עגבניות",
+          "amount": 100,
+          "unit": "גרם",
+          "note": "לקציצות"
+        },
+        {
+          "name": "בהרט",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לקציצות"
+        },
+        {
+          "name": "מלח",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לקציצות, ועוד כפית לרוטב"
+        },
+        {
+          "name": "שום",
+          "amount": 4,
+          "unit": "שיניים",
+          "note": "לרוטב"
+        },
+        {
+          "name": "עגבניות מרוסקות משומרות",
+          "amount": 800,
+          "unit": "גרם",
+          "note": "לרוטב"
+        },
+        {
+          "name": "חומוס משומר",
+          "amount": 1,
+          "unit": "קופסה",
+          "note": "לרוטב"
+        },
+        {
+          "name": "סוכר",
+          "amount": 0.5,
+          "unit": "כפית",
+          "note": "לרוטב"
+        },
+        {
+          "name": "כמון",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לרוטב"
+        }
+      ]
     },
     {
       "id": "tofu-schnitzel",
@@ -356,12 +660,146 @@
         "צ׳יפס",
         "פירה"
       ],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "TivonEat",
+      "sourceUrl": "https://tivoneat.co.il/schnitzel/",
       "recipeText": "",
-      "adaptationNotes": "",
-      "scaleFactor": 1,
-      "ingredients": []
+      "adaptationNotes": "המתכון המושקע של TivonEat, מכינים פי 4 (1.2 קילו טופו). לפעמים, כשאין זמן, מכינים את הגרסה המהירה של Cookiecef מ־1.2 קילו טופו: https://cookiecef.co.il/baked-tofu-shnitzel/",
+      "scaleFactor": 4,
+      "ingredients": [
+        {
+          "name": "טופו קשה",
+          "amount": 1200,
+          "unit": "גרם",
+          "note": ""
+        },
+        {
+          "name": "חרדל",
+          "amount": 4,
+          "unit": "כפיות",
+          "note": "ועוד 4 כפיות חרדל גרגרים לציפוי הראשון"
+        },
+        {
+          "name": "טחינה גולמית",
+          "amount": 8,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "שום גבישי",
+          "amount": 2,
+          "unit": "כפיות",
+          "note": ""
+        },
+        {
+          "name": "כמון",
+          "amount": 1,
+          "unit": "כפית",
+          "note": ""
+        },
+        {
+          "name": "מלח",
+          "amount": "",
+          "unit": "",
+          "note": "לפי הטעם"
+        },
+        {
+          "name": "קורנפלור",
+          "amount": 1,
+          "unit": "כוס",
+          "note": "לציפוי הראשון"
+        },
+        {
+          "name": "פירורי לחם",
+          "amount": 4,
+          "unit": "כוסות",
+          "note": "לציפוי השני"
+        },
+        {
+          "name": "שומשום",
+          "amount": 2,
+          "unit": "כוסות",
+          "note": "לציפוי השני"
+        },
+        {
+          "name": "שמן",
+          "amount": "",
+          "unit": "",
+          "note": "כמה כפות, לטיגון או לזילוף באפייה"
+        }
+      ],
+      "altRecipe": {
+        "label": "הגרסה המהירה (Cookiecef)",
+        "url": "https://cookiecef.co.il/baked-tofu-shnitzel/",
+        "note": "מ־1.2 קילו טופו כשאין זמן",
+        "ingredients": [
+          {
+            "name": "טופו קשה",
+            "amount": 1200,
+            "unit": "גרם",
+            "note": ""
+          },
+          {
+            "name": "פירורי לחם",
+            "amount": "",
+            "unit": "",
+            "note": "לציפוי"
+          },
+          {
+            "name": "רסק עגבניות",
+            "amount": 3.5,
+            "unit": "כפות",
+            "note": "לבלילה, מוגדל מ־1 קילו ל־1.2"
+          },
+          {
+            "name": "חרדל",
+            "amount": 1,
+            "unit": "כף שטוחה",
+            "note": "לבלילה"
+          },
+          {
+            "name": "רוטב סויה",
+            "amount": 0.25,
+            "unit": "כוס",
+            "note": "לבלילה"
+          },
+          {
+            "name": "סילאן או מייפל",
+            "amount": 2,
+            "unit": "כפות",
+            "note": "לבלילה"
+          },
+          {
+            "name": "אבקת שום",
+            "amount": 0.5,
+            "unit": "כפית",
+            "note": "לבלילה"
+          },
+          {
+            "name": "כורכום",
+            "amount": 0.5,
+            "unit": "כפית",
+            "note": "לבלילה"
+          },
+          {
+            "name": "פפריקה",
+            "amount": 1,
+            "unit": "כפית",
+            "note": "לבלילה"
+          },
+          {
+            "name": "קמח",
+            "amount": 0.25,
+            "unit": "כוס",
+            "note": "לבלילה"
+          },
+          {
+            "name": "שמן זית",
+            "amount": "",
+            "unit": "",
+            "note": "לאפייה"
+          }
+        ]
+      }
     },
     {
       "id": "tofu-scramble",
@@ -377,12 +815,73 @@
       ],
       "notes": "",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "It Doesn't Taste Like Chicken",
+      "sourceUrl": "https://itdoesnttastelikechicken.com/tofu-scramble-spice-mix-tastes-like-eggs/#recipe",
       "recipeText": "",
-      "adaptationNotes": "",
+      "adaptationNotes": "מכינים עם 1.2 קילו טופו, חבילת עלי תרד, בצל סגול ו־2 סלסלאות פטריות. תערובת התבלינים מהמתכון (שמרי בירה, מלח שחור, אבקת בצל ושום, כורכום)",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "טופו",
+          "amount": 1200,
+          "unit": "גרם",
+          "note": ""
+        },
+        {
+          "name": "עלי תרד",
+          "amount": 1,
+          "unit": "חבילה",
+          "note": ""
+        },
+        {
+          "name": "בצל סגול",
+          "amount": 1,
+          "unit": "יחידה",
+          "note": ""
+        },
+        {
+          "name": "פטריות",
+          "amount": 2,
+          "unit": "סלסלאות",
+          "note": ""
+        },
+        {
+          "name": "שמן או חמאה טבעונית",
+          "amount": "",
+          "unit": "",
+          "note": "לטיגון"
+        },
+        {
+          "name": "שמרי בירה",
+          "amount": 0.5,
+          "unit": "כוס",
+          "note": "לתערובת התבלינים"
+        },
+        {
+          "name": "מלח שחור (קאלה נמק)",
+          "amount": 4,
+          "unit": "כפיות",
+          "note": "לתערובת התבלינים"
+        },
+        {
+          "name": "אבקת בצל",
+          "amount": 3,
+          "unit": "כפיות",
+          "note": "לתערובת התבלינים"
+        },
+        {
+          "name": "אבקת שום",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לתערובת התבלינים"
+        },
+        {
+          "name": "כורכום טחון",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "לתערובת התבלינים"
+        }
+      ]
     },
     {
       "id": "shakshuka-polenta-tofu",
@@ -511,12 +1010,151 @@
       ],
       "notes": "",
       "sideOptions": [],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "Rainbow Plant Life",
+      "sourceUrl": "https://rainbowplantlife.com/vegan-chili/#wprm-recipe-container-17575",
       "recipeText": "",
-      "adaptationNotes": "",
+      "adaptationNotes": "אורגנו רגיל (לא מקסיקני), בלי חלפיניו ובלי צ׳יפוטלה — במקום זה 3 פלפלים אדומים מתוקים, ושימורים של עגבניות מרוסקות במקום עגבניות שלמות. בלי כוסברה (אמיר לא אוהב)",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "שמן זית",
+          "amount": 3,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "בצל צהוב גדול",
+          "amount": 1,
+          "unit": "יחידה",
+          "note": ""
+        },
+        {
+          "name": "שום",
+          "amount": 6,
+          "unit": "שיניים",
+          "note": ""
+        },
+        {
+          "name": "פלפל אדום מתוק",
+          "amount": 3,
+          "unit": "יחידות",
+          "note": ""
+        },
+        {
+          "name": "רסק עגבניות",
+          "amount": 2,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "אבקת צ׳ילי",
+          "amount": 4,
+          "unit": "כפות",
+          "note": "ביתית או קנויה"
+        },
+        {
+          "name": "כמון טחון",
+          "amount": 1,
+          "unit": "כף",
+          "note": ""
+        },
+        {
+          "name": "פפריקה מעושנת",
+          "amount": 1.5,
+          "unit": "כפיות",
+          "note": ""
+        },
+        {
+          "name": "אורגנו רגיל",
+          "amount": 2,
+          "unit": "כפיות",
+          "note": ""
+        },
+        {
+          "name": "יין אדום יבש",
+          "amount": 180,
+          "unit": "מ״ל",
+          "note": ""
+        },
+        {
+          "name": "ציר ירקות",
+          "amount": 480,
+          "unit": "מ״ל",
+          "note": ""
+        },
+        {
+          "name": "שעועית פינטו משומרת",
+          "amount": 2,
+          "unit": "קופסאות של 425 גרם",
+          "note": "מסוננת ושטופה"
+        },
+        {
+          "name": "שעועית לבנה קטנה משומרת",
+          "amount": 1,
+          "unit": "קופסה של 425 גרם",
+          "note": "מסוננת ושטופה"
+        },
+        {
+          "name": "אבקת קקאו",
+          "amount": 2,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "עלי דפנה",
+          "amount": 2,
+          "unit": "יחידות",
+          "note": ""
+        },
+        {
+          "name": "רוטב סויה או טמארי",
+          "amount": 1.5,
+          "unit": "כפות",
+          "note": ""
+        },
+        {
+          "name": "עגבניות מרוסקות משומרות",
+          "amount": 800,
+          "unit": "גרם",
+          "note": "עם הנוזלים"
+        },
+        {
+          "name": "מלח",
+          "amount": 1.5,
+          "unit": "כפיות",
+          "note": ""
+        },
+        {
+          "name": "פלפל שחור",
+          "amount": "",
+          "unit": "",
+          "note": "לפי הטעם"
+        },
+        {
+          "name": "סירופ מייפל",
+          "amount": 1,
+          "unit": "כף",
+          "note": "ועוד לפי הטעם"
+        },
+        {
+          "name": "מיץ לימון ירוק (ליים)",
+          "amount": 1,
+          "unit": "כף",
+          "note": "עד כף וחצי"
+        },
+        {
+          "name": "חומץ יין אדום",
+          "amount": 1,
+          "unit": "כפית",
+          "note": "או חומץ תפוחים"
+        },
+        {
+          "name": "קמח תירס מסה הרינה",
+          "amount": 3,
+          "unit": "כפות",
+          "note": "רשות, להסמכה"
+        }
+      ]
     },
     {
       "id": "chamin",
@@ -770,12 +1408,85 @@
       "sideOptions": [
         "סלט ירקות"
       ],
-      "sourceLabel": "",
-      "sourceUrl": "",
+      "sourceLabel": "TivonEat",
+      "sourceUrl": "https://tivoneat.co.il/vegan-spinach-lasanga/",
       "recipeText": null,
-      "adaptationNotes": "",
+      "adaptationNotes": "750 גרם גבינה לבנה (ממרח סויה) במילוי התרד, ומוסיפים 500 גרם טחון מהצומח לרוטב העגבניות",
       "scaleFactor": 1,
-      "ingredients": []
+      "ingredients": [
+        {
+          "name": "דפי לזניה",
+          "amount": 1,
+          "unit": "חבילה",
+          "note": ""
+        },
+        {
+          "name": "עגבניות חתוכות משומרות",
+          "amount": 2,
+          "unit": "קופסאות",
+          "note": "או 10 עגבניות קלופות חתוכות, לרוטב"
+        },
+        {
+          "name": "טחון מהצומח",
+          "amount": 500,
+          "unit": "גרם",
+          "note": "לרוטב העגבניות"
+        },
+        {
+          "name": "בצל",
+          "amount": 1,
+          "unit": "יחידה",
+          "note": "לרוטב"
+        },
+        {
+          "name": "שום",
+          "amount": 3,
+          "unit": "שיניים",
+          "note": "לרוטב, ועוד 2 כפיות שום גבישי למילוי"
+        },
+        {
+          "name": "אורגנו מיובש",
+          "amount": 2,
+          "unit": "כפות",
+          "note": "כף לרוטב וכף למילוי"
+        },
+        {
+          "name": "בזיליקום מיובש",
+          "amount": 1,
+          "unit": "כף",
+          "note": "לרוטב"
+        },
+        {
+          "name": "שמן זית",
+          "amount": 1,
+          "unit": "כף",
+          "note": "לרוטב, ועוד כמה כפות מעל"
+        },
+        {
+          "name": "גבינה לבנה טבעונית (ממרח סויה)",
+          "amount": 750,
+          "unit": "גרם",
+          "note": "למילוי"
+        },
+        {
+          "name": "תרד קצוץ",
+          "amount": 200,
+          "unit": "גרם",
+          "note": "למילוי"
+        },
+        {
+          "name": "שמרי בירה",
+          "amount": 1,
+          "unit": "כוס",
+          "note": "למילוי, ועוד חופן מעל"
+        },
+        {
+          "name": "מלח ופלפל",
+          "amount": "",
+          "unit": "",
+          "note": "לפי הטעם"
+        }
+      ]
     },
     {
       "id": 28,
