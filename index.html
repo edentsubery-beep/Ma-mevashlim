@@ -434,7 +434,7 @@ function render(){
       <div id="collection"></div>
     </section>`;
   $("#footer").textContent = DATA.updatedAt ? `עודכן לאחרונה: ${DATA.updatedAt}` : "";
-  renderWeek();
+  drawAll();
   renderCollection();
 }
 
