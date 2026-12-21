@@ -122,9 +122,26 @@ function fitsRules(dish, chosen, softChamin){
   return true;
 }
 
+
+/* Dishes already in the freezer are not drawn for cooking. */
+function freezerDishIds(){
+  const ids = new Set();
+  const keywords = [["בולונז","pasta-bolognese"],["שמנת בטטה","pasta-sweet-potato-cream"],["שניצל","tofu-schnitzel"]];
+  (DATA.freezerItems||[]).filter(f=>(f.quantity??1)>0).forEach(f=>{
+    if(f.dishId) ids.add(f.dishId);
+    const name = String(f.name||"");
+    keywords.forEach(([kw,id])=>{ if(name.includes(kw)) ids.add(id); });
+    DATA.dishes.forEach(d=>{
+      if(name && (name.includes(d.name) || d.name.includes(name))) ids.add(d.id);
+    });
+  });
+  return ids;
+}
+
 function pickMains(count, lockedDishes){
   const avoid = lastWeekDishIds();
-  const pool = DATA.dishes.filter(d=>d.category==="main" && d.inDraw && !lockedDishes.includes(d));
+  const inFreezer = freezerDishIds();
+  const pool = DATA.dishes.filter(d=>d.category==="main" && d.inDraw && !inFreezer.has(d.id) && !lockedDishes.includes(d));
   const tofuCap = Math.max(1, Math.ceil(count/2));
   // Passes relax soft constraints gradually: avoid-last-week, tofu cap, chamin+soup.
   const passes = [
@@ -183,7 +200,8 @@ function drawAll(){
   });
   assignServings(slots);
   const lockedDesserts = dessertSlots.filter(s=>s.locked);
-  const dessertPool = shuffle(DATA.dishes.filter(d=>d.category==="sweet" && d.inDraw &&
+  const freezerIds = freezerDishIds();
+  const dessertPool = shuffle(DATA.dishes.filter(d=>d.category==="sweet" && d.inDraw && !freezerIds.has(d.id) &&
     !lockedDesserts.some(s=>s.dishId===d.id)));
   dessertSlots = [...lockedDesserts,
     ...dessertPool.slice(0, Math.max(0,dessertCount-lockedDesserts.length))
@@ -194,7 +212,8 @@ function drawAll(){
 function redrawSlot(i){
   const others = slots.filter((_,j)=>j!==i).map(s=>dishById(s.dishId));
   const avoid = lastWeekDishIds();
-  let pool = DATA.dishes.filter(d=>d.category==="main" && d.inDraw &&
+  const inFreezer = freezerDishIds();
+  let pool = DATA.dishes.filter(d=>d.category==="main" && d.inDraw && !inFreezer.has(d.id) &&
     d.id!==slots[i].dishId && !others.includes(d) && fitsRules(d, others, true));
   const fresh = pool.filter(d=>!avoid.has(d.id));
   if(fresh.length) pool = fresh;
