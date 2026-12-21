@@ -351,6 +351,38 @@ function showRecipe(id){
   box.scrollIntoView({behavior:"smooth"});
 }
 
+
+function searchByIngredients(q){
+  const el=$("#ingredientResults"); if(!el) return;
+  const wanted=q.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+  if(!wanted.length){ el.innerHTML=""; return; }
+  const results=DATA.dishes.map(d=>{
+    const ings=(d.ingredients||[]).map(i=>i.name);
+    const matched=wanted.filter(w=>ings.some(n=>n.includes(w)||w.includes(n)));
+    return {d,matched,ings};
+  }).filter(r=>r.matched.length)
+    .sort((a,b)=>b.matched.length-a.matched.length || a.d.name.localeCompare(b.d.name,"he"));
+  if(!results.length){
+    el.innerHTML=`<p class="muted">אין באוסף מנה עם הרכיבים האלה. אפשר לבקש מ־Muse מתכון למטה 👇</p>`;
+    return;
+  }
+  el.innerHTML=results.map(({d,matched})=>
+    `<div class="card dish ${d.recipeText?"clickable":""}" ${d.recipeText?`onclick="showRecipe('${esc(d.id)}')"`:""}>
+      <div class="name">${esc(d.name)}</div>
+      <div class="small">מתאים ל: ${matched.map(esc).join(", ")} (${matched.length}/${wanted.length})</div>
+      ${d.recipeText?`<div class="small">לחצו למתכון המלא ←</div>`:""}
+    </div>`).join("");
+}
+
+function requestRecipe(){
+  const text=($("#recipeRequest")?.value||"").trim();
+  const msg="היי Muse, בא לנו לבשל " + (text || "משהו חדש") +
+    ". תמצאי לנו מתכון טוב ממקור אמין, עם ההתאמות שלנו (בלי כוסברה), ותוסיפי אותו לאתר מה מבשלים השבוע?";
+  const url="https://wa.me/?text="+encodeURIComponent(msg);
+  window.open(url,"_blank","noopener");
+  toast("נפתח וואטסאפ — בחרו את הצ'אט עם Muse ושלחו 💬");
+}
+
 function renderCollection(filter=""){
   const el=$("#collection"); if(!el) return;
   const q=filter.trim();
@@ -447,6 +479,18 @@ function render(){
       <div id="week"></div>
     </section>
     <div id="staticSections">${renderStatic()}</div>
+    <section><h2>מה בא לנו לבשל? 🥕</h2>
+      <div class="card">
+        <p class="small muted">כתבו רכיבים שבא לכם לבשל איתם, מופרדים בפסיקים — למשל: טופו, בטטה, פטריות</p>
+        <input type="search" placeholder="רכיבים, מופרדים בפסיקים…" oninput="searchByIngredients(this.value)">
+        <div id="ingredientResults"></div>
+      </div>
+      <div class="card">
+        <p class="small muted">לא מצאתם? בקשו מ־Muse מתכון — כתבו מה בא לכם, וההודעה תיפתח בוואטסאפ לשליחה לצ'אט עם Muse.</p>
+        <input type="search" id="recipeRequest" placeholder="למשל: עם חצילים וטחינה, משהו קל לערב…">
+        <button class="primary" onclick="requestRecipe()">בקשו מתכון מ־Muse 💬</button>
+      </div>
+    </section>
     <section><h2>האוסף 📖</h2>
       <input type="search" placeholder="חיפוש מנה…" oninput="renderCollection(this.value)">
       <div id="recipeBox"></div>
