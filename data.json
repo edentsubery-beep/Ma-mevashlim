@@ -1598,6 +1598,13 @@
       "quantity": 1,
       "frozenDate": "2026-12-18",
       "notes": "נרשם בקבוצת מה במקפיא"
+    },
+    {
+      "id": "freezer-orange-soup-20261221",
+      "name": "מרק כתום",
+      "quantity": 1,
+      "frozenDate": "2026-12-21",
+      "notes": "נרשם בקבוצת מה במקפיא"
     }
   ],
   "freezerUsage": [],
