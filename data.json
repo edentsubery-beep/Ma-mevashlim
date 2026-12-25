@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-25",
   "settings": {
     "drawCount": 3,
     "dessertCount": 1,
@@ -1586,13 +1586,6 @@
       "notes": "נרשם בקבוצת מה במקפיא"
     },
     {
-      "id": "freezer-sweet-potato-cream-sauce-20261218",
-      "name": "רוטב שמנת בטטה לפסטה",
-      "quantity": 1,
-      "frozenDate": "2026-12-18",
-      "notes": "נרשם בקבוצת מה במקפיא"
-    },
-    {
       "id": "freezer-schnitzels-20261218",
       "name": "שניצלים",
       "quantity": 1,
@@ -1607,7 +1600,13 @@
       "notes": "נרשם בקבוצת מה במקפיא"
     }
   ],
-  "freezerUsage": [],
+  "freezerUsage": [
+    {
+      "name": "רוטב שמנת בטטה לפסטה",
+      "quantity": 1,
+      "date": "2026-12-25"
+    }
+  ],
   "currentWeek": null,
   "history": [],
   "shopping": {
